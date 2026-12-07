@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Holistic Web Holdings — Websites, marketing and automation for integrative medicine</title>
+<meta name="description" content="Websites, local marketing and practice automation for acupuncture clinics, TCM schools and integrative medicine groups. Based in Chicago.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E7EAE4;
+  --paper-2:#DCE1D9;
+  --pine:#1D2B25;
+  --pine-2:#46544C;
+  --walnut:#4E2D1B;
+  --drawer:#7A482A;
+  --drawer-hi:#8C5733;
+  --label:#F0E8D3;
+  --brass:#C8A357;
+  --cinnabar:#B3302A;
+  --display:"Gloock", "Georgia", "Times New Roman", serif;
+  --body:"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --cjk:"Noto Serif SC", "Songti SC", "SimSun", serif;
+  --wrap:1180px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--pine);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cinnabar);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.01em}
+p{margin:0}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:20;background:rgba(231,234,228,.94);backdrop-filter:blur(6px);border-bottom:1px solid rgba(29,43,37,.12);padding-top:env(safe-area-inset-top,0px)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.seal{width:36px;height:36px;background:var(--cinnabar);color:#F6EFE2;display:grid;place-items:center;font-family:var(--display);font-size:.8rem;letter-spacing:.02em;box-shadow:inset 0 0 0 2px var(--cinnabar),inset 0 0 0 3.5px #F6EFE2;flex:none}
+.brand-name{font-family:var(--display);font-size:1.15rem;line-height:1.1}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{text-decoration:none;font-weight:500;font-size:.98rem}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-block;font:600 1rem/1 var(--body);padding:14px 22px;border-radius:3px;text-decoration:none;border:1.5px solid var(--pine);cursor:pointer}
+.btn-solid{background:var(--pine);color:var(--paper)}
+.btn-solid:hover{background:#2C3D35}
+.btn-line{background:transparent;color:var(--pine)}
+.btn-line:hover{background:rgba(29,43,37,.07)}
+.nav .btn{padding:11px 18px;font-size:.95rem}
+@media (max-width:820px){.nav a:not(.btn){display:none}}
+
+/* Hero */
+.hero{padding:clamp(56px,9vw,120px) 0 clamp(48px,7vw,88px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:end}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.6rem);line-height:1.03;max-width:15ch}
+.hero-lede{margin-top:28px;font-size:1.2rem;line-height:1.55;color:var(--pine-2);max-width:40ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.proof{border-left:1px solid rgba(29,43,37,.2);padding-left:28px}
+.proof p{font-size:.95rem;color:var(--pine-2);margin-bottom:14px}
+.proof ul{list-style:none;margin:0;padding:0}
+.proof li{padding:12px 0;border-bottom:1px solid rgba(29,43,37,.12)}
+.proof li:last-child{border-bottom:0}
+.proof strong{display:block;font-family:var(--display);font-weight:400;font-size:1.25rem;line-height:1.2}
+.proof span{font-size:.92rem;color:var(--pine-2)}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.proof{border-left:0;padding-left:0;border-top:1px solid rgba(29,43,37,.2);padding-top:24px}}
+
+/* Sections */
+.section{padding:clamp(64px,9vw,112px) 0}
+.section-alt{background:var(--paper-2)}
+.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:48px}
+.section-head h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;max-width:16ch}
+.section-head p{color:var(--pine-2);max-width:46ch}
+@media (max-width:760px){.section-head{grid-template-columns:1fr}}
+
+/* Work */
+.work-list{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--pine)}
+.work-item{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:32px;padding:36px 0;border-bottom:1px solid rgba(29,43,37,.2);align-items:start}
+.work-item h3{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.1}
+.work-item .kind{display:block;margin-top:8px;font-size:.95rem;color:var(--pine-2)}
+.work-item ul{margin:14px 0 0;padding-left:1.1em;color:var(--pine-2)}
+.work-item li{margin-bottom:4px}
+.visit{font-weight:600;white-space:nowrap;text-underline-offset:4px}
+@media (max-width:820px){.work-item{grid-template-columns:1fr;gap:12px}}
+
+/* Apothecary cabinet */
+.cabinet-block + .cabinet-block{margin-top:56px}
+.cabinet-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.cabinet-title h3{font-size:1.6rem}
+.cabinet-title p{color:var(--pine-2);font-size:.98rem}
+.cabinet{background:var(--walnut);padding:12px;border-radius:4px;box-shadow:0 18px 30px -22px rgba(40,20,8,.7)}
+.drawers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.drawers.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.drawer{position:relative;appearance:none;border:0;margin:0;cursor:pointer;background:var(--drawer);min-height:188px;padding:18px 14px 44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;color:var(--pine);font:inherit;text-align:center;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,220,180,.12),inset 0 -4px 0 rgba(0,0,0,.18);transition:transform .25s ease, background .2s ease, box-shadow .25s ease}
+.drawer:hover{background:var(--drawer-hi)}
+.drawer::after{content:"";position:absolute;bottom:16px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--brass);box-shadow:inset -2px -2px 0 rgba(0,0,0,.25),0 1px 0 rgba(0,0,0,.35)}
+.drawer[aria-expanded="true"]{transform:translateY(-6px);background:var(--drawer-hi);box-shadow:inset 0 0 0 2px var(--brass),0 10px 16px -8px rgba(0,0,0,.55)}
+.tag{background:var(--label);width:100%;max-width:190px;padding:12px 10px 12px;border-radius:1px;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.tag .cn{display:block;font-family:var(--cjk);font-weight:600;font-size:1.15rem;line-height:1.2;color:var(--cinnabar);letter-spacing:.08em}
+.tag .en{display:block;margin-top:6px;font-weight:600;font-size:.98rem;line-height:1.25}
+.price{color:var(--label);font-size:.95rem;font-weight:500}
+.price b{font-family:var(--display);font-weight:400;font-size:1.2rem}
+.drawer.wide{grid-column:span 2}
+@media (max-width:900px){.drawers,.drawers.three{grid-template-columns:repeat(2,minmax(0,1fr))}.drawer.wide{grid-column:span 2}}
+@media (max-width:420px){.drawer{min-height:170px}.tag .en{font-size:.92rem}}
+
+.detail{background:var(--label);border-radius:0 0 4px 4px;margin:0 12px;padding:0 28px;max-height:0;overflow:hidden;transition:max-height .35s ease, padding .35s ease}
+.detail.open{padding:28px;max-height:640px}
+.detail-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}
+.detail h4{font-family:var(--display);font-weight:400;font-size:1.6rem;margin:0 0 6px}
+.detail .range{font-weight:600;margin-bottom:12px}
+.detail p{color:var(--pine-2);max-width:52ch}
+.detail ul{margin:0;padding-left:1.1em;color:var(--pine)}
+.detail li{margin-bottom:6px}
+.detail .btn{margin-top:18px}
+@media (max-width:700px){.detail-grid{grid-template-columns:1fr;gap:16px}.detail.open{padding:22px}}
+.fine{margin-top:28px;font-size:.92rem;color:var(--pine-2);max-width:70ch}
+
+/* Process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:step}
+.steps li{padding:0 24px 0 0;counter-increment:step}
+.steps li::before{content:counter(step);display:block;font-family:var(--display);font-size:3rem;line-height:1;color:var(--cinnabar);margin-bottom:14px}
+.steps h3{font-size:1.4rem;margin-bottom:8px}
+.steps p{color:var(--pine-2);font-size:1rem}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:40px}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{background:var(--pine);color:var(--paper)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,80px)}
+.contact h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;max-width:14ch}
+.contact p{color:#C4CEC7;margin-top:18px;max-width:40ch}
+.contact .phone{display:inline-block;margin-top:28px;font-family:var(--display);font-size:1.8rem;text-decoration:none}
+.contact .phone:hover{text-decoration:underline;text-underline-offset:5px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:.92rem;font-weight:500;color:#D9E0DB}
+input,select,textarea{font:inherit;color:var(--pine);background:var(--paper);border:1.5px solid transparent;border-radius:3px;padding:12px 14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brass)}
+textarea{min-height:130px;resize:vertical}
+.contact .btn-solid{background:var(--cinnabar);border-color:var(--cinnabar);color:#FFF6EC;justify-self:start}
+.contact .btn-solid:hover{background:#9E2922}
+@media (max-width:820px){.contact-grid{grid-template-columns:1fr}}
+@media (max-width:520px){form{grid-template-columns:1fr}}
+
+/* Footer */
+.site-foot{background:var(--pine);color:#AEB9B2;border-top:1px solid rgba(231,234,228,.15);padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));font-size:.92rem}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.site-foot a{color:#D9E0DB;text-decoration:none}
+.site-foot a:hover{text-decoration:underline}
+.site-foot nav{display:flex;gap:20px}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Holistic Web Holdings home">
+      <span class="seal" aria-hidden="true">HWH</span>
+      <span class="brand-name">Holistic Web Holdings</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services &amp; pricing</a>
+      <a href="#process">How it works</a>
+      <a class="btn btn-solid" href="#contact">Book a consultation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Websites, marketing and automation for acupuncture and integrative medicine.</h1>
+        <p class="hero-lede">We build and run the digital side of clinics and schools: the website patients find you on, the marketing that fills the schedule, and the systems that handle admin and billing behind it.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#services">See services and pricing</a>
+          <a class="btn btn-line" href="#work">View our work</a>
+        </div>
+      </div>
+      <aside class="proof" aria-label="Organizations we work with">
+        <p>Currently building and running for</p>
+        <ul>
+          <li><strong>Acupuncture Healing Center</strong><span>Multi-location clinic, Chicago area</span></li>
+          <li><strong>Nourish Herb &amp; Acupuncture</strong><span>Clinic and herbal dispensary</span></li>
+          <li><strong>Chicago College of Oriental Medicine</strong><span>Accredited TCM school</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Work that runs real practices</h2>
+        <p>Everything we sell, we built first for clinics we operate. Most new sites launch in about two weeks.</p>
+      </div>
+      <ul class="work-list">
+        <li class="work-item">
+          <div>
+            <h3>Acupuncture Healing Center</h3>
+            <span class="kind">Multi-location acupuncture clinic</span>
+          </div>
+          <ul>
+            <li>Moved the site from WordPress to a faster headless CMS on Netlify</li>
+            <li>AI-assisted publishing: article drafts, SEO metadata, Spanish and Chinese translation</li>
+            <li>Seasonal campaigns, patient education articles and social content</li>
+          </ul>
+          <a class="visit" href="https://acuhealcenter.com" target="_blank" rel="noopener">Visit acuhealcenter.com</a>
+        </li>
+        <li class="work-item">
+          <div>
+            <h3>Nourish Herb &amp; Acupuncture</h3>
+            <span class="kind">Clinic and herbal dispensary</span>
+          </div>
+          <ul>
+            <li>Marketing, local search and Google Business Profile management</li>
+            <li>Admin, billing and bookkeeping systems</li>
+          </ul>
+          <span class="visit" aria-hidden="true"></span>
+        </li>
+        <li class="work-item">
+          <div>
+            <h3>Chicago College of Oriental Medicine</h3>
+            <span class="kind">TCM school</span>
+          </div>
+          <ul>
+            <li>Website design and maintenance</li>
+            <li>Marketing for programs and admissions</li>
+          </ul>
+          <a class="visit" href="https://ccom.edu" target="_blank" rel="noopener">Visit ccom.edu</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Services and pricing</h2>
+        <p>Open any drawer to see what's included. Prices are starting points; we confirm a fixed quote after a short consultation.</p>
+      </div>
+
+      <div class="cabinet-block">
+        <div class="cabinet-title">
+          <h3>Web &amp; marketing</h3>
+          <p>Sites, search and social for practices and schools</p>
+        </div>
+        <div class="cabinet"><div class="drawers" data-group="web"></div></div>
+        <div class="detail" id="detail-web" role="region" aria-live="polite"></div>
+      </div>
+
+      <div class="cabinet-block">
+        <div class="cabinet-title">
+          <h3>Automation</h3>
+          <p>Admin, billing and management systems that run themselves</p>
+        </div>
+        <div class="cabinet"><div class="drawers" data-group="auto"></div></div>
+        <div class="detail" id="detail-auto" role="region" aria-live="polite"></div>
+      </div>
+
+      <div class="cabinet-block">
+        <div class="cabinet-title">
+          <h3>Enterprise partnership</h3>
+          <p>For practice groups, schools and MSOs</p>
+        </div>
+        <div class="cabinet"><div class="drawers three" data-group="ent"></div></div>
+        <div class="detail" id="detail-ent" role="region" aria-live="polite"></div>
+      </div>
+
+      <p class="fine">Monthly services are billed per month with no setup surprises. Third-party costs such as hosting upgrades, ad spend and software subscriptions are passed through at cost.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How a project runs</h2>
+        <p>One point of contact from the first call to launch, and after.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Consultation</h3><p>We look at your current site, listings and workflows, and where patients or students drop off.</p></li>
+        <li><h3>Fixed quote</h3><p>You get a written scope and a fixed price. No hourly surprises.</p></li>
+        <li><h3>Build</h3><p>Most websites launch in about two weeks. Automations go live one workflow at a time.</p></li>
+        <li><h3>Run and improve</h3><p>Monthly reporting on calls, bookings and rankings, and changes based on what the numbers show.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Tell us about your practice</h2>
+        <p>Send a few details and we'll reply within one business day to set up a consultation.</p>
+        <a class="phone" href="tel:3128042461">312-804-2461</a>
+      </div>
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="company-website">
+        <input type="hidden" name="form-name" value="contact">
+        <p hidden><label>Leave this empty <input name="company-website"></label></p>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-org">Practice or organization</label><input id="f-org" name="organization" autocomplete="organization"></div>
+        <div class="field"><label for="f-interest">What do you need?</label>
+          <select id="f-interest" name="interest">
+            <option>A new website</option>
+            <option>Local SEO or social media</option>
+            <option>Admin or billing automation</option>
+            <option>AI receptionist</option>
+            <option>Enterprise partnership</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field full"><label for="f-msg">Anything else we should know</label><textarea id="f-msg" name="message"></textarea></div>
+        <button class="btn btn-solid" type="submit">Send inquiry</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Holistic Web Holdings, LLC, Chicago, Illinois</span>
+    <nav aria-label="Footer">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+const SERVICES = {
+  web: [
+    {cn:"网站", name:"Clinic website", price:"from <b>$5,625</b>", range:"$5,625–$8,750",
+     desc:"A fast, mobile-first site for a single-location practice, written for the patients you want to see.",
+     inc:["5–10 pages including services and practitioner bios","Online booking link and secure contact forms","On-page SEO and Google Business Profile hookup","Launch in about two weeks"]},
+    {cn:"多址", name:"Multi-location site", price:"from <b>$12,500</b>", range:"$12,500–$22,500",
+     desc:"For groups with several clinics or brands. Built on a headless CMS your staff can edit.",
+     inc:["Location pages for every clinic","AI-assisted drafting, SEO metadata and translation","Shared brand system across locations","Staff training on publishing"]},
+    {cn:"学院", name:"School website", price:"from <b>$15,000</b>", range:"$15,000–$31,250",
+     desc:"For colleges and training programs with programs, admissions and compliance content.",
+     inc:["Program and admissions pages","Catalog and policy content structure","Inquiry and application flows","Accessibility review"]},
+    {cn:"落地页", name:"Campaign landing page", price:"from <b>$1,250</b>", range:"$1,250–$2,500",
+     desc:"A single page built for one campaign, offer or season.",
+     inc:["Copy and design","Form or booking call to action","Conversion tracking setup"]},
+    {cn:"维护", name:"Website care plan", price:"from <b>$190</b>/mo", range:"$190–$440 per month",
+     desc:"Hosting, updates and small changes, handled for you.",
+     inc:["Hosting and security monitoring","Backups and updates","Small content edits each month"]},
+    {cn:"本地", name:"Local SEO", price:"from <b>$1,125</b>/mo", range:"$1,125–$1,875 per location, per month",
+     desc:"Show up when people nearby search for acupuncture and herbal medicine.",
+     inc:["Google Business Profile management","Citation cleanup and review strategy","Monthly content and ranking reports"]},
+    {cn:"社媒", name:"Social media", price:"from <b>$1,000</b>/mo", range:"$1,000–$2,250 per month",
+     desc:"Regular, on-brand posts that educate patients and keep your practice visible.",
+     inc:["Content calendar and design","Captions and scheduling","Monthly performance report"]},
+    {cn:"顾问", name:"Consulting", price:"from <b>$155</b>/hr", range:"$155–$220 per hour",
+     desc:"Strategy sessions and one-off tasks that don't need a full project.",
+     inc:["Marketing and website strategy","Audits and second opinions","Billed in 30-minute increments"]}
+  ],
+  auto: [
+    {cn:"诊断", name:"Operations audit", price:"from <b>$1,875</b>", range:"$1,875–$3,750",
+     desc:"We map your admin, billing and management workflows and show what's worth automating. The fee is credited toward any build.",
+     inc:["Workflow mapping with your staff","Time and cost estimate for each process","Prioritized automation plan"]},
+    {cn:"流程", name:"Single workflow", price:"from <b>$3,125</b>", range:"from $3,125 per workflow",
+     desc:"One repetitive process, automated end to end.",
+     inc:["Examples: intake forms, reminders, invoicing","Testing with real data","Handoff documentation"]},
+    {cn:"系统", name:"Workflow suite", price:"from <b>$9,375</b>", range:"$9,375–$18,750",
+     desc:"Several connected workflows covering one area of the business: admin, billing or management.",
+     inc:["Eligibility checks, claim prep and denial tracking","KPI dashboards and payroll prep","Reporting across locations"]},
+    {cn:"前台", name:"AI receptionist", price:"<b>$2,500</b> setup", range:"$2,500 setup, then $625–$1,125 per month",
+     desc:"Answers calls, books appointments and handles common questions, connected to your scheduling system.",
+     inc:["Call handling after hours and at peak times","Booking through your practice software","Usage included in the monthly fee"]},
+    {cn:"运维", name:"Automation care", price:"from <b>$625</b>/mo", range:"$625–$1,875 per month",
+     desc:"Monitoring and upkeep so your automations keep running as your tools change.",
+     inc:["Monitoring and fixes","Small changes each month","Quarterly review"]}
+  ],
+  ent: [
+    {cn:"合作", name:"Enterprise partnership", price:"from <b>$6,250</b>/mo", range:"Custom pricing, subject to negotiation", wide:true,
+     desc:"HWH acts as your outsourced marketing and digital department: platform, marketing and automation under one agreement.",
+     inc:["Platform builds from $31,250, quoted per scope","Local SEO, social, content and ads across all locations","Priority support, quarterly strategy reviews, KPI reporting","12-month minimum term"]},
+    {cn:"定制", name:"Custom platform", price:"quoted per scope", range:"From $31,250",
+     desc:"Portals, integrations and tools built for how your organization works.",
+     inc:["Patient- or student-facing portals","Integrations with practice and billing software","Written statement of work"]}
+  ]
+};
+
+document.querySelectorAll('.drawers').forEach(grid => {
+  const group = grid.dataset.group;
+  const panel = document.getElementById('detail-' + group);
+  SERVICES[group].forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'drawer' + (s.wide ? ' wide' : '');
+    b.type = 'button';
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-controls', panel.id);
+    b.innerHTML = `<span class="tag"><span class="cn" lang="zh-Hans">${s.cn}</span><span class="en">${s.name}</span></span><span class="price">${s.price}</span>`;
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') === 'true';
+      grid.querySelectorAll('.drawer').forEach(d => d.setAttribute('aria-expanded', 'false'));
+      if (open) { panel.classList.remove('open'); return; }
+      b.setAttribute('aria-expanded', 'true');
+      panel.innerHTML = `<div class="detail-grid"><div><h4>${s.name}</h4><p class="range">${s.range}</p><p>${s.desc}</p><a class="btn btn-solid" href="#contact">Get a quote</a></div><ul>${s.inc.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+      panel.classList.add('open');
+    });
+    grid.appendChild(b);
+  });
+});
+</script>
+</body>
+</html>
